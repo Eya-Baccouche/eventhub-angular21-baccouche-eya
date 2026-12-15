@@ -1,1 +1,15 @@
-<p>event-card works!</p>
+<article>
+  <img [src]="event().imageUrl" [alt]="event().title" width="250" />
+  <h3>{{ event().title }}</h3>
+  <p>{{ event().category | uppercase }}</p>
+  <p>{{ event().date | date: 'dd/MM/yyyy' }}</p>
+  <p>{{ event().price | currency: 'TND' }}</p>
+
+  <button (click)="onFavoriteClick()">
+    @if (isFavorite()) {
+      Retirer des favoris
+    } @else {
+      Ajouter aux favoris
+    }
+  </button>
+</article>

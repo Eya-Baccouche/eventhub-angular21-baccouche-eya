@@ -1,1 +1,15 @@
-<p>event-list works!</p>
+<h2>Événements</h2>
+<p>Favoris : {{ favoritesCount() }}</p>
+<div>
+  <button (click)="selectCategory('Tous')">Tous</button>
+  <button (click)="selectCategory('Atelier')">Atelier</button>
+  <button (click)="selectCategory('Conférence')">Conférence</button>
+  <button (click)="selectCategory('Sport')">Sport</button>
+</div>
+@for (event of events(); track event.id) {
+  <app-event-card [event]="event"
+                  [isFavorite]="isFavorite(event.id)"
+                  (favoriteToggled)="toggleFavorite($event)"/>
+} @empty {
+  <p>Aucun événement disponible</p>
+}
