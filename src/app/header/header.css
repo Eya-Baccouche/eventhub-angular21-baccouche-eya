@@ -10,9 +10,13 @@
 }
 .header h1 { margin: 0; font-size: 1.5rem; }
 nav { display: flex; gap: 1rem; }
-nav span {
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
   padding: 0.3rem 0.7rem;
   border-radius: 6px;
+}
+nav a.active {
   background: #fff;
   color: #1e3a8a;
   font-weight: bold;
