@@ -1,13 +1,15 @@
-@if (event(); as e) {
-  <article>
-    <img [src]="e.imageUrl" [alt]="e.title" width="400" />
-    <h2>{{ e.title }}</h2>
-    <p>Catégorie : {{ e.category }}</p>
-    <p>Date : {{ e.date | date: 'dd/MM/yyyy' }}</p>
-    <p>Lieu : {{ e.place }}</p>
-    <p>Prix : {{ e.price | currency: 'TND' }}</p>
-    <p>{{ e.description }}</p>
-  </article>
-} @else {
-  <p>Événement introuvable : aucun événement ne correspond à l'identifiant « {{ id() }} ».</p>
-}
+<section class="page">
+  @if (event(); as e) {
+    <article class="details">
+      <img [src]="e.imageUrl" [alt]="e.title" />
+      <h2>{{ e.title }}</h2>
+      <p>Catégorie : {{ e.category }}</p>
+      <p>Date : {{ e.date | date: 'dd/MM/yyyy' }}</p>
+      <p>Lieu : {{ e.place }}</p>
+      <p>Prix : {{ e.price | currency: 'TND' }}</p>
+      <p>{{ e.description }}</p>
+    </article>
+  } @else {
+    <p>Événement introuvable : aucun événement ne correspond à l'identifiant « {{ id() }} ».</p>
+  }
+</section>

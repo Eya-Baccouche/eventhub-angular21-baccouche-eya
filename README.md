@@ -1,59 +1,71 @@
-# EventhubBaccoucheEya
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.29.
+Mini-projet Angular 21.
 
-## Development server
+## Description
 
-To start a local development server, run:
+EventHub est une petite application pour une association étudiante qui veut présenter ses activités : ateliers, conférences, sport, etc. On peut voir la liste des événements, ouvrir la page d'un événement, filtrer par catégorie et mettre des événements en favoris.
+
+Tout se passe côté client. Les événements sont écrits directement dans le code TypeScript, donc pas d'API, pas de base de données et pas de connexion.
+
+## Versions utilisées
+
+- Node.js 22.23.4
+- npm 11.21.2
+- Angular CLI 21.2.29
+- Angular 21
+
+## Lancer le projet
 
 ```bash
+git clone https://github.com/Eya-Baccouche/eventhub-angular21-baccouche-eya.git
+cd eventhub-angular21-baccouche-eya
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Ensuite, ouvrir http://localhost:4200 dans le navigateur.
 
-## Code scaffolding
+## Les composants
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **App** : le composant principal. Il contient le Header et le `<router-outlet>` qui affiche la page courante.
+- **Header** : le titre de l'application et le menu pour naviguer.
+- **EventList** : garde la liste des événements, les favoris et la catégorie choisie. Il affiche une carte par événement.
+- **EventCard** : la carte d'un événement. Quand on clique sur le bouton favori, elle prévient EventList.
+- **EventDetails** : la page d'un événement. Elle lit l'id dans l'URL et affiche l'événement correspondant.
+- **NotFound** : la page qui s'affiche quand l'adresse n'existe pas.
+- **About** : la page de présentation, chargée seulement quand on la visite (lazy loading).
 
-```bash
-ng generate component component-name
-```
+## Ce qui est fait
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- La liste de 6 événements, avec `@for` et un message avec `@empty` si elle est vide
+- Les cartes (`input()`, `[src]`, pipes `date`, `currency` et `uppercase`)
+- Les favoris avec `output()`, un signal et un compteur calculé avec `computed`
+- Le filtre par catégorie, gardé dans un signal
+- Les routes `/events`, `/events/:id`, `/about` et `**`, plus la redirection depuis l'adresse vide
+- Le menu avec `routerLink` et `routerLinkActive`
+- Un message quand l'identifiant d'un événement n'existe pas
+- Le lazy loading de la page About avec `loadComponent()`
+- Un affichage qui s'adapte à l'ordinateur et au téléphone
 
-```bash
-ng generate --help
-```
+## Fonctionnalités realisées
 
-## Building
+J'ai testé à la main l'ouverture de l'application, le filtre, la liste vide, les favoris, le détail d'un événement, un identifiant inexistant, le lien actif du menu, une adresse inconnue et le chargement différé de `/about`.
 
-To build the project run:
+## Captures d'écran
 
-```bash
-ng build
-```
+La liste des événements, avec le filtre et le compteur de favoris :
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+![Liste des événements](Screenshots/liste.png)
 
-## Running unit tests
+La page de détail d'un événement (route `/events/:id`) :
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+![Détail d'un événement](Screenshots/detail.png)
 
-```bash
-ng test
-```
+L'affichage sur téléphone, où les cartes passent sur une seule colonne :
 
-## Running end-to-end tests
+![Version mobile](Screenshots/mobile.png)
 
-For end-to-end (e2e) testing, run:
+Le chargement différé de la page About : au clic sur « À propos », seul le fichier `chunk-AXRSQ6CM.js` est demandé (initiateur `app.routes.ts`).
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+![Lazy loading dans l'onglet Network](Screenshots/lazy-loading.png)

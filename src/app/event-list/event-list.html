@@ -1,15 +1,22 @@
-<h2>Événements</h2>
-<p>Favoris : {{ favoritesCount() }}</p>
-<div>
-  <button (click)="selectCategory('Tous')">Tous</button>
-  <button (click)="selectCategory('Atelier')">Atelier</button>
-  <button (click)="selectCategory('Conférence')">Conférence</button>
-  <button (click)="selectCategory('Sport')">Sport</button>
-</div>
-@for (event of events(); track event.id) {
-  <app-event-card [event]="event"
-                  [isFavorite]="isFavorite(event.id)"
-                  (favoriteToggled)="toggleFavorite($event)"/>
-} @empty {
-  <p>Aucun événement disponible</p>
-}
+<section class="page">
+  <h2>Événements</h2>
+  <p class="fav-count">Favoris : {{ favoritesCount() }}</p>
+
+  <div class="filters">
+    <button (click)="selectCategory('Tous')" [class.active]="selectedCategory() === 'Tous'">Tous</button>
+    <button (click)="selectCategory('Atelier')" [class.active]="selectedCategory() === 'Atelier'">Atelier</button>
+    <button (click)="selectCategory('Conférence')" [class.active]="selectedCategory() === 'Conférence'">Conférence</button>
+    <button (click)="selectCategory('Sport')" [class.active]="selectedCategory() === 'Sport'">Sport</button>
+  </div>
+
+  <div class="cards">
+    @for (event of filteredEvents(); track event.id) {
+      <app-event-card
+        [event]="event"
+        [isFavorite]="isFavorite(event.id)"
+        (favoriteToggled)="toggleFavorite($event)" />
+    } @empty {
+      <p>Aucun événement disponible</p>
+    }
+  </div>
+</section>
