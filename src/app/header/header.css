@@ -1,0 +1,19 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: #1e3a8a;
+  color: #fff;
+}
+.header h1 { margin: 0; font-size: 1.5rem; }
+nav { display: flex; gap: 1rem; }
+nav span {
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e3a8a;
+  font-weight: bold;
+}
